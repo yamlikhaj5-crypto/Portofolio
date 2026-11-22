@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Profil{% endblock %}
+{% block content %}
+<section class="section">
+  <h3 class="section-title">Profil</h3>
+  <p>{{ profile.bio }}</p>
+  <div class="project-grid">
+    <div class="card"><div class="date">Nama</div><h4>{{ profile.name }}</h4></div>
+    <div class="card"><div class="date">NIM</div><h4>{{ profile.nim }}</h4></div>
+    <div class="card"><div class="date">Domisili</div><h4>{{ profile.location }}</h4></div>
+    <div class="card"><div class="date">Email</div><h4>{{ profile.email }}</h4></div>
+  </div>
+</section>
+
+<section class="section">
+  <h3 class="section-title">Keahlian</h3>
+  {% for s in skills %}
+  <div class="skill">
+    <div class="skill-name"><span>{{ s.name }}</span><span>{{ s.level }}%</span></div>
+    <div class="bar" style="--fill: {{ s.level }}%"></div>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="section">
+  <blockquote class="quote">&ldquo;{{ profile.quote }}&rdquo;</blockquote>
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Pendidikan{% endblock %}
+{% block content %}
+<section class="section">
+  <h3 class="section-title">Pendidikan</h3>
+  <div class="timeline">
+    {% for e in education %}
+    <div class="timeline-item">
+      <div class="year">{{ e.period }}</div>
+      <h4>{{ e.school }}</h4>
+      <p><strong>{{ e.detail }}</strong></p>
+      <p>{{ e.desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

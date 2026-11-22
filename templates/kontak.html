@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Kontak{% endblock %}
+{% block content %}
+<section class="section">
+  <h3 class="section-title">Kontak</h3>
+  <p>Boleh banget ngobrol atau kolaborasi. Pilih jalur yang paling nyaman:</p>
+  <div class="project-grid">
+    {% for s in socials %}
+    <a class="card social" href="{{ s.url }}" target="_blank" rel="noopener">
+      <h4>{{ s.name }}</h4>
+      <p>{{ s.value }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

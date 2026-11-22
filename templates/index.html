@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-image">
+    <img src="{{ url_for('static', filename='images/profile.jpg') }}" alt="Foto {{ profile.name }}">
+  </div>
+  <div class="hero-text">
+    <p class="tagline">{{ profile.tagline }}</p>
+    <h2>Halo, aku <span class="highlight">{{ profile.name }}</span> 👋</h2>
+    <p>{{ profile.intro }}</p>
+    <div class="hero-cta">
+      <a href="{{ url_for('projek') }}" class="btn btn-primary">Lihat Projek</a>
+      <a href="{{ url_for('kontak') }}" class="btn btn-ghost">Hubungi Aku</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="project-grid">
+    <a class="card social" href="{{ url_for('pendidikan') }}"><h4>Pendidikan</h4><p>Riwayat sekolah dan kuliah.</p></a>
+    <a class="card social" href="{{ url_for('pengalaman') }}"><h4>Pengalaman</h4><p>Organisasi, kepanitiaan, dan kerja.</p></a>
+    <a class="card social" href="{{ url_for('projek') }}"><h4>Projek</h4><p>Karya yang pernah kubuat.</p></a>
+  </div>
+</section>
+{% endblock %}

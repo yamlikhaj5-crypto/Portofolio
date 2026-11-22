@@ -1,0 +1,120 @@
+/* Reset */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* Design tokens (palet slate) */
+:root {
+  --bg: #E2E8F0;
+  --surface: #F8FAFC;
+  --text: #0F172A;
+  --text-soft: #334155;
+  --text-muted: #64748B;
+  --accent: #334155;
+  --accent-2: #94A3B8;
+  --glass: rgba(248, 250, 252, 0.75);
+  --radius: 14px;
+  --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+body {
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* Header (flexbox + efek kaca) */
+header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 8px 20px;
+  padding: 14px 6vw;
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--accent-2);
+}
+.logo { font-size: 1.3rem; font-weight: 700; }
+.logo span { color: var(--text-muted); }
+nav { display: flex; flex-wrap: wrap; gap: 4px; }
+nav a { padding: 6px 14px; border-radius: 999px; color: var(--text-soft); }
+nav a:hover { background: var(--bg); }
+nav a.active { background: var(--text); color: var(--surface); }
+
+main { max-width: 960px; margin: 0 auto; padding: 40px 6vw; }
+
+/* Hero (flexbox) */
+.hero { display: flex; align-items: center; gap: 40px; padding: 30px 0; }
+.hero-image img {
+  width: 240px; height: 240px; object-fit: cover;
+  border-radius: 50%; border: 6px solid var(--surface); box-shadow: var(--shadow);
+}
+.tagline { color: var(--text-muted); font-weight: 600; }
+.hero-text h2 { font-size: 2.2rem; line-height: 1.3; margin: 6px 0 12px; }
+.highlight { color: var(--accent); border-bottom: 3px solid var(--accent-2); }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+
+.btn { padding: 10px 22px; border-radius: 999px; font-weight: 600; border: 2px solid var(--text); }
+.btn-primary { background: var(--text); color: var(--surface); }
+.btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+.btn-ghost:hover { background: var(--surface); }
+
+/* Section umum */
+.section { margin-bottom: 40px; }
+.section-title { font-size: 1.5rem; margin-bottom: 16px; }
+.section-title::after {
+  content: ""; display: block; width: 44px; height: 4px; margin-top: 6px;
+  background: var(--accent-2); border-radius: 4px;
+}
+
+/* Grid: kartu profil, projek, kontak */
+.stats, .project-grid { display: grid; gap: 18px; margin-top: 20px; }
+.stats { grid-template-columns: repeat(3, 1fr); }
+.project-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.stat, .card {
+  background: var(--surface); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 20px;
+}
+.stat { text-align: center; }
+.stat strong { display: block; font-size: 1.8rem; }
+.stat span { color: var(--text-muted); }
+.card h4 { margin-bottom: 6px; }
+.card p { color: var(--text-soft); }
+.card.social:hover { background: var(--text); }
+.card.social:hover h4, .card.social:hover p { color: var(--surface); }
+.date { font-size: 0.85rem; color: var(--text-muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.tag {
+  display: inline-block; margin-top: 8px; padding: 2px 12px;
+  background: var(--bg); color: var(--accent); border-radius: 999px; font-size: 0.85rem;
+}
+.tags .tag { margin-top: 0; }
+
+/* Timeline (pendidikan & pengalaman) */
+.timeline { border-left: 3px solid var(--accent-2); padding-left: 20px; }
+.timeline-item { margin-bottom: 20px; }
+.year { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+.quote {
+  padding: 16px 20px; font-style: italic; color: var(--text-soft);
+  background: var(--surface); border-left: 5px solid var(--accent); border-radius: var(--radius);
+}
+
+/* Skill bar (pakai CSS variable --fill) */
+.skill { margin-bottom: 18px; }
+.skill-name { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 6px; }
+.bar { height: 12px; background: var(--surface); border-radius: 999px; overflow: hidden; }
+.bar::after {
+  content: ""; display: block; height: 100%; width: var(--fill);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 999px;
+}
+
+footer { text-align: center; padding: 22px; background: var(--text); color: var(--accent-2); }
+
+/* Responsif */
+@media (max-width: 700px) {
+  .hero { flex-direction: column; text-align: center; }
+  .hero-cta { justify-content: center; }
+  .hero-text h2 { font-size: 1.7rem; }
+  .stats { grid-template-columns: 1fr; }
+  header { justify-content: center; }
+}

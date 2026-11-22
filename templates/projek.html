@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Projek{% endblock %}
+{% block content %}
+<section class="section">
+  <h3 class="section-title">Projek</h3>
+  <div class="project-grid">
+    {% for p in projects %}
+    <article class="card">
+      <h4>{{ p.title }}</h4>
+      <p>{{ p.desc }}</p>
+      <div class="tags">
+        {% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
