@@ -1,27 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Home{% endblock %} | {{ profile.name }}</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
-  <header>
-    <a href="{{ url_for('home') }}" class="logo"><span>{{ profile.name[0] }}</span>{{ profile.name[1:] }}</a>
-    <nav>
-      {% for endpoint, label in nav %}
-      <a href="{{ url_for(endpoint) }}" class="{{ 'active' if request.endpoint == endpoint }}">{{ label }}</a>
-      {% endfor %}
-    </nav>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Home{% endblock %} | {{ profile.name }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+  </head>
+  <body class="page-{{ request.endpoint }}">
+    <!-- latar: garis gelombang kanan atas & kiri bawah -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="wave-art" viewBox="0 0 400 400">
+        <g fill="none" stroke="currentColor" stroke-width="0.8" vector-effect="non-scaling-stroke">
+          <path d="M240,0C245,100 330,120 400,10M244,0C246,99 331,121 400,14M247,0C248,97 332,123 400,18M251,0C249,96 333,124 400,22M254,0C250,95 334,125 400,26M258,0C252,93 334,127 400,29M261,0C253,92 335,128 400,33M265,0C254,91 336,129 400,37M268,0C256,89 337,131 400,41M272,0C257,88 338,132 400,45M276,0C258,87 339,133 400,49M279,0C260,85 340,135 400,53M283,0C261,84 341,136 400,57M286,0C262,83 342,137 400,61M290,0C264,81 342,139 400,64M293,0C265,80 343,140 400,68M297,0C266,79 344,141 400,72M300,0C268,77 345,143 400,76M304,0C269,76 346,144 400,80M308,0C270,75 347,145 400,84M311,0C272,73 348,147 400,88M315,0C273,72 349,148 400,92M318,0C274,71 350,149 400,96M322,0C276,69 350,151 400,99M325,0C277,68 351,152 400,103M329,0C278,67 352,153 400,107M332,0C280,65 353,155 400,111M336,0C281,64 354,156 400,115M340,0C282,63 355,157 400,119M343,0C284,61 356,159 400,123M347,0C285,60 357,160 400,127M350,0C286,59 358,161 400,131M354,0C288,57 358,163 400,134M357,0C289,56 359,164 400,138M361,0C290,55 360,165 400,142M364,0C292,53 361,167 400,146M368,0C293,52 362,168 400,150M372,0C294,51 363,169 400,154M375,0C296,49 364,171 400,158M379,0C297,48 365,172 400,162M382,0C298,47 366,173 400,166M386,0C300,45 366,175 400,169M389,0C301,44 367,176 400,173M393,0C302,43 368,177 400,177M396,0C304,41 369,179 400,181M400,0C305,40 370,180 400,185"/>
+        </g>
+      </symbol>
+    </svg>
+    <div class="bg-wave bg-wave-tr" aria-hidden="true"><svg viewBox="0 0 400 400"><use href="#wave-art"/></svg></div>
+    <div class="bg-wave bg-wave-bl" aria-hidden="true"><svg viewBox="0 0 400 400"><use href="#wave-art"/></svg></div>
 
-  <main>
-    {% block content %}{% endblock %}
-  </main>
+    <header class="topbar">
+      <a href="{{ url_for('home') }}" class="brand">{{ profile.name }}</a>
 
-  <footer>
-    <p>&copy; 2026 {{ profile.name }} &middot; NIM {{ profile.nim }}</p>
-  </footer>
-</body>
+      <nav id="nav" aria-label="Menu utama">
+        {% for endpoint, label in nav %}
+        <a href="{{ url_for(endpoint) }}" class="{{ 'active' if request.endpoint == endpoint }}">{{ label }}</a>
+        {% endfor %}
+      </nav>
+
+      <div class="bar-right">
+        {% if is_admin %}
+        <a class="admin-link {{ 'active' if request.endpoint == 'admin' }}" href="{{ url_for('admin') }}">Dasbor</a>
+        <form action="{{ url_for('logout') }}" method="post">
+          <button type="submit" class="btn btn-sm">Logout</button>
+        </form>
+        {% else %}
+        <a class="btn btn-sm btn-accent" href="{{ url_for('admin') }}">Login Admin</a>
+        {% endif %}
+        <button type="button" class="menu-btn" id="menu-btn" aria-label="Buka menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      <div class="wrap flashes">
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }}" role="status">{{ message }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+
+    {% if request.endpoint != 'admin' %}
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <span> Li © 2026 </span>
+      </div>
+    </footer>
+    {% endif %}
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+  </body>
 </html>

@@ -1,28 +1,84 @@
 {% extends 'base.html' %}
 {% block title %}Profil{% endblock %}
 {% block content %}
-<section class="section">
-  <h3 class="section-title">Profil</h3>
-  <p>{{ profile.bio }}</p>
-  <div class="project-grid">
-    <div class="card"><div class="date">Nama</div><h4>{{ profile.name }}</h4></div>
-    <div class="card"><div class="date">NIM</div><h4>{{ profile.nim }}</h4></div>
-    <div class="card"><div class="date">Domisili</div><h4>{{ profile.location }}</h4></div>
-    <div class="card"><div class="date">Email</div><h4>{{ profile.email }}</h4></div>
+<!-- PROFIL -->
+<section class="wrap page" id="profil">
+  <div class="sec-head">
+    <p class="label">profil</p>
+    <h1>Sedikit tentang aku</h1>
+  </div>
+  <div class="profil-grid">
+    <div class="frame">
+      <svg class="frame-svg" viewBox="0 0 300 300" aria-hidden="true">
+        <path class="ring-a" d="M293.50,138.01A144,144 0 0 0 6.50,138.01A12,12 0 0 1 6.50,161.99A144,144 0 0 0 293.50,161.99A12,12 0 0 1 293.50,138.01Z"/>
+        <circle class="ring-b" cx="150" cy="150" r="133"/>
+      </svg>
+      <img src="{{ url_for('static', filename='images/profile.jpg') }}" alt="Foto {{ profile.name }}" />
+    </div>
+    <div class="profil-text reveal">
+      <p class="lead">{{ profile.bio }}</p>
+      <dl class="facts">
+        <div><dt>nama</dt><dd>{{ profile.name }}</dd></div>
+                <div><dt>domisili</dt><dd>{{ profile.location }}</dd></div>
+        <div><dt>email</dt><dd>{{ profile.email }}</dd></div>
+      </dl>
+      <p class="quote">&ldquo;{{ profile.quote }}&rdquo;</p>
+    </div>
   </div>
 </section>
 
-<section class="section">
-  <h3 class="section-title">Keahlian</h3>
-  {% for s in skills %}
-  <div class="skill">
-    <div class="skill-name"><span>{{ s.name }}</span><span>{{ s.level }}%</span></div>
-    <div class="bar" style="--fill: {{ s.level }}%"></div>
+<!-- KEAHLIAN -->
+<section class="band">
+  <div class="wrap">
+    <div class="band-head">
+      <div><p class="label">hal yang kusukai</p><h2>Hal-hal yang membuatku bersemangat</h2></div>
+    </div>
+    <ul class="skill-chips">
+      {% for s in skills %}
+      <li class="reveal">{{ s.name }}</li>
+      {% endfor %}
+    </ul>
   </div>
-  {% endfor %}
 </section>
 
-<section class="section">
-  <blockquote class="quote">&ldquo;{{ profile.quote }}&rdquo;</blockquote>
+<!-- PENDIDIKAN -->
+<section class="wrap page" id="pendidikan">
+  <div class="sec-head">
+    <p class="label">pendidikan</p>
+    <h2>Tempat aku belajar</h2>
+  </div>
+  <div class="steps">
+    {% for e in education %}
+    <article class="step reveal">
+      <span class="num">{{ '%02d'|format(loop.index) }}</span>
+      <div>
+        <span class="chip">{{ e.period }}</span>
+        <h3>{{ e.school }}</h3>
+        <p class="sub">{{ e.detail }}</p>
+        <p>{{ e.desc }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- PENGALAMAN (hanya tampil; edit lewat halaman admin) -->
+<section class="band" id="pengalaman">
+  <div class="wrap">
+    <div class="band-head">
+      <div><p class="label">pengalaman</p><h2>Pengalaman yang membentukku</h2></div>
+    </div>
+    <div class="rows">
+      {% for x in experience %}
+      <article class="row reveal">
+        <span class="mono">{{ x.period }}</span>
+        <div><h3>{{ x.role }}</h3><p>{{ x.desc }}</p></div>
+        <span class="pill">{{ x.place }}</span>
+      </article>
+      {% else %}
+      <div class="empty"><h2>Belum ada pengalaman</h2><p>Data akan muncul di sini setelah ditambahkan admin.</p></div>
+      {% endfor %}
+    </div>
+  </div>
 </section>
 {% endblock %}

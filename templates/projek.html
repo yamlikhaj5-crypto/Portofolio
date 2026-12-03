@@ -1,18 +1,60 @@
 {% extends 'base.html' %}
-{% block title %}Projek{% endblock %}
+{% block title %}{% if detail %}{{ projek.judul if projek else 'Karya tidak ditemukan' }}{% else %}Projek{% endif %}{% endblock %}
 {% block content %}
-<section class="section">
-  <h3 class="section-title">Projek</h3>
-  <div class="project-grid">
-    {% for p in projects %}
-    <article class="card">
-      <h4>{{ p.title }}</h4>
-      <p>{{ p.desc }}</p>
-      <div class="tags">
-        {% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}
+<section class="wrap page">
+  {% if detail %}
+  <!-- Detail karya -->
+  <a href="{{ url_for('projek') }}" class="back">← Kembali ke semua karya</a>
+    {% if projek %}
+    <div class="detail">
+      <div class="win">
+        <div class="win-bar"><i></i><i></i><i></i><span>{{ projek.judul }}</span></div>
+        <div class="detail-art">
+          {% if projek.image %}<img src="{{ url_for('static', filename='images/' ~ projek.image) }}" alt="{{ projek.judul }}" />
+          {% else %}<div class="mock"><i></i><i></i><i></i><i></i></div>{% endif %}
+        </div>
       </div>
-    </article>
+      <div>
+        <span class="chip">{{ projek.kategori }} · {{ projek.tahun }}</span>
+        <h1 class="big">{{ projek.judul }}</h1>
+        <p class="statement">{{ projek.deskripsi or 'Belum ada deskripsi.' }}</p>
+        <div class="tags">{% for t in projek.tags %}<span class="pill">{{ t }}</span>{% endfor %}</div>
+      </div>
+    </div>
+    {% else %}
+    <div class="empty">
+      <h2>Karya tidak ditemukan</h2>
+      <p>Karya yang kamu cari belum tersedia. Coba pilih karya lain.</p>
+    </div>
+    {% endif %}
+
+  {% else %}
+  <!-- Daftar karya -->
+  <div class="sec-head">
+    <p class="label">karya</p>
+    <h1>Karya yang ingin kubagikan</h1>
+  </div>
+  <div class="filters">
+    <button type="button" class="chip-btn active" data-filter="all">Semua</button>
+    {% for k in projects|map(attribute='kategori')|unique %}
+    <button type="button" class="chip-btn" data-filter="{{ k }}">{{ k }}</button>
     {% endfor %}
   </div>
+  <div class="works">
+    {% for p in projects %}
+    <a class="work reveal" data-kat="{{ p.kategori }}" href="{{ url_for('detail_projek', id=p.id) }}">
+      <div class="win-bar"><i></i><i></i><i></i><span>{{ p.judul }}</span></div>
+      <div class="work-art">
+        {% if p.image %}<img src="{{ url_for('static', filename='images/' ~ p.image) }}" alt="{{ p.judul }}" />
+        {% else %}<div class="mock"><i></i><i></i><i></i><i></i></div>{% endif %}
+      </div>
+      <div class="work-meta">
+        <div><small>{{ p.kategori }} · {{ p.tahun }}</small><h3>{{ p.judul }}</h3></div>
+        <span class="go" aria-hidden="true">→</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
 </section>
 {% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Dasbor Admin' if is_admin else 'Login Admin' }}{% endblock %}
+{% block content %}
+{% if not is_admin %}
+<!-- BELUM LOGIN: FORM LOGIN -->
+<section class="wrap page login-wrap">
+  <form class="panel login-card" method="post" action="{{ url_for('admin') }}">
+    <p class="label">akses-terbatas</p>
+    <h1>Login admin</h1>
+    <p class="muted">Masuk untuk menambah, mengubah, dan menghapus data pengalaman.</p>
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" name="username" required autofocus autocomplete="username" />
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required autocomplete="current-password" />
+    </div>
+    <button type="submit" class="btn btn-accent block">Masuk</button>
+    <a class="back" href="{{ url_for('home') }}">← Kembali ke beranda</a>
+  </form>
+</section>
+
+{% else %}
+<!-- SUDAH LOGIN: DASBOR CRUD PENGALAMAN -->
+<section class="wrap page">
+  <div class="sec-head">
+    <p class="label">dasbor-admin</p>
+    <h1>Kelola pengalaman</h1>
+  </div>
+  <div class="xp-layout">
+    <div class="rows" id="daftar" aria-live="polite"></div>
+    <div class="panel form-panel">
+      <p class="label" id="judul-form">Tambah pengalaman</p>
+      <form id="form-pengalaman" class="form">
+        <input type="hidden" id="id" />
+        <div class="field"><label for="period">Periode</label><input id="period" placeholder="2025" /></div>
+        <div class="field"><label for="role">Posisi atau peran</label><input id="role" placeholder="Anggota Divisi Acara" /></div>
+        <div class="field"><label for="place">Tempat atau organisasi</label><input id="place" placeholder="Nama organisasi" /></div>
+        <div class="field"><label for="desc">Deskripsi</label><textarea id="desc" rows="3" placeholder="Apa yang kamu kerjakan?"></textarea></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-accent" id="tombol">Tambah</button>
+          <button type="button" class="btn" id="batal" hidden>Batal</button>
+        </div>
+        <p id="pesan" role="status">&nbsp;</p>
+      </form>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,14 +1,24 @@
 {% extends 'base.html' %}
-{% block title %}Kontak{% endblock %}
+{% block title %}{{ 'Halo ' ~ nama if nama else 'Kontak' }}{% endblock %}
 {% block content %}
-<section class="section">
-  <h3 class="section-title">Kontak</h3>
-  <p>Boleh banget ngobrol atau kolaborasi. Pilih jalur yang paling nyaman:</p>
-  <div class="project-grid">
+<section class="wrap page narrow">
+  <div class="sec-head">
+    {% if nama %}
+    <!-- dibuka lewat /halo/<nama> -->
+    <p class="label">sapaan</p>
+    <h1>Halo, {{ nama }}!</h1>
+    <p class="statement">Selamat datang di portofolio {{ profile.name }}. Kamu bisa menghubungiku lewat platform di bawah ini.</p>
+    {% else %}
+    <p class="label">kontak</p>
+    <h1>Ayo terhubung</h1>
+    <p class="statement">Kalau ingin menyapa atau ngobrol, kamu bisa menemukanku lewat tautan berikut.</p>
+    {% endif %}
+  </div>
+  <div class="socials">
     {% for s in socials %}
-    <a class="card social" href="{{ s.url }}" target="_blank" rel="noopener">
-      <h4>{{ s.name }}</h4>
-      <p>{{ s.value }}</p>
+    <a href="{{ s.url }}" target="_blank" rel="noopener" class="social-card reveal">
+      <div><small>{{ s.name }}</small><b>{{ s.value }}</b></div>
+      <span class="go" aria-hidden="true">↗</span>
     </a>
     {% endfor %}
   </div>

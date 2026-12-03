@@ -1,26 +1,54 @@
 {% extends 'base.html' %}
 {% block title %}Home{% endblock %}
 {% block content %}
-<section class="hero">
-  <div class="hero-image">
-    <img src="{{ url_for('static', filename='images/profile.jpg') }}" alt="Foto {{ profile.name }}">
-  </div>
+<section class="wrap hero">
   <div class="hero-text">
-    <p class="tagline">{{ profile.tagline }}</p>
-    <h2>Halo, aku <span class="highlight">{{ profile.name }}</span> 👋</h2>
-    <p>{{ profile.intro }}</p>
-    <div class="hero-cta">
-      <a href="{{ url_for('projek') }}" class="btn btn-primary">Lihat Projek</a>
-      <a href="{{ url_for('kontak') }}" class="btn btn-ghost">Hubungi Aku</a>
+    <p class="label">{{ profile.tagline }}</p>
+    <h1>
+      {{ profile.hero.l1 }} {{ profile.hero.l2 }}
+      <span class="accent">{{ profile.hero.accent }}</span><span class="cursor" aria-hidden="true">_</span>
+    </h1>
+    <p class="intro">Halo, aku <b>{{ profile.name }}</b>. {{ profile.intro }}</p>
+    <div class="cta">
+      <a class="btn btn-accent" href="{{ url_for('projek') }}">Lihat karya</a>
+      <a class="btn" href="{{ url_for('kontak') }}">Hubungi aku</a>
     </div>
+  </div>
+
+  <!-- Foto profil: bingkai bertakik, garis bergerak pelan -->
+  <div class="frame">
+    <svg class="frame-svg" viewBox="0 0 300 300" aria-hidden="true">
+      <path class="ring-a" d="M293.50,138.01A144,144 0 0 0 6.50,138.01A12,12 0 0 1 6.50,161.99A144,144 0 0 0 293.50,161.99A12,12 0 0 1 293.50,138.01Z"/>
+      <circle class="ring-b" cx="150" cy="150" r="133"/>
+    </svg>
+    <img src="{{ url_for('static', filename='images/profile.jpg') }}" alt="Foto {{ profile.name }}" />
   </div>
 </section>
 
-<section class="section">
-  <div class="project-grid">
-    <a class="card social" href="{{ url_for('pendidikan') }}"><h4>Pendidikan</h4><p>Riwayat sekolah dan kuliah.</p></a>
-    <a class="card social" href="{{ url_for('pengalaman') }}"><h4>Pengalaman</h4><p>Organisasi, kepanitiaan, dan kerja.</p></a>
-    <a class="card social" href="{{ url_for('projek') }}"><h4>Projek</h4><p>Karya yang pernah kubuat.</p></a>
+<section class="band">
+  <div class="wrap">
+    <div class="band-head">
+      <div>
+        <p class="label">projek</p>
+        <h2>Karya yang ingin kubagikan</h2>
+      </div>
+      <a class="btn" href="{{ url_for('projek') }}">Semua karya</a>
+    </div>
+    <div class="works">
+      {% for p in projects %}
+      <a class="work reveal" href="{{ url_for('detail_projek', id=p.id) }}">
+        <div class="win-bar"><i></i><i></i><i></i><span>{{ p.judul }}</span></div>
+        <div class="work-art">
+          {% if p.image %}<img src="{{ url_for('static', filename='images/' ~ p.image) }}" alt="{{ p.judul }}" />
+          {% else %}<div class="mock"><i></i><i></i><i></i><i></i></div>{% endif %}
+        </div>
+        <div class="work-meta">
+          <div><small>{{ p.kategori }} · {{ p.tahun }}</small><h3>{{ p.judul }}</h3></div>
+          <span class="go" aria-hidden="true">→</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
   </div>
 </section>
 {% endblock %}
