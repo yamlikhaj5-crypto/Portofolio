@@ -39,7 +39,7 @@ PROFILE = {
 EDUCATION = [
     {"period": "2025 - Sekarang", "school": "Universitas Nahdlatul Ulama Yogyakarta", "detail": "S1 Informatika",
      "desc": "Belajar pemrograman web, basis data, dan jaringan komputer."},
-    {"period": "2021 - 2025", "school": "MA Banat Tajull Ulum", "detail": "Jurusan IPA",
+    {"period": "2022 - 2025", "school": "MA Banat Tajull Ulum", "detail": "Jurusan IPA",
      "desc": "Belajar tentang banyak hal, mulai tertarik dengan dunia informatika dan pemrograman."},
 ]
 
@@ -48,7 +48,7 @@ EXPERIENCE = [
     {"id": 1, "period": "2025", "role": "Panitia Pameran", "place": "Ruang Riung",
      "desc": "Bertugas mengarahkan pengunjung dan menjelaskan proyek yang dipamerkan."},
     {"id": 2, "period": "2025", "role": "Peserta Kepanitiaan", "place": "PSM UNUYO",
-     "desc": "Sebagai divisi konten kreator yang bertugs dalam pemgambilan video dan foto kegiatan kampus, serta editing video untuk keperluan dokumentasi."},
+     "desc": "Sebagai divisi konten kreator yang bertugas dalam pengambilan video dan foto kegiatan kampus, serta editing video untuk keperluan dokumentasi."},
 ]
 
 SKILLS = [
