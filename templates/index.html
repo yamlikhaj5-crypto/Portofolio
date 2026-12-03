@@ -8,9 +8,9 @@
       {{ profile.hero.l1 }} {{ profile.hero.l2 }}
       <span class="accent">{{ profile.hero.accent }}</span><span class="cursor" aria-hidden="true">_</span>
     </h1>
-    <p class="intro">Halo, aku <b>{{ profile.name }}</b>. {{ profile.intro }}</p>
+    <p class="intro">Halo, aku <b>{{ profile.name }}</b> — {{ profile.intro }}</p>
     <div class="cta">
-      <a class="btn btn-accent" href="{{ url_for('projek') }}">Lihat karya</a>
+      <a class="btn btn-accent" href="{{ url_for('projek') }}">Lihat projek</a>
       <a class="btn" href="{{ url_for('kontak') }}">Hubungi aku</a>
     </div>
   </div>
@@ -21,7 +21,7 @@
       <path class="ring-a" d="M293.50,138.01A144,144 0 0 0 6.50,138.01A12,12 0 0 1 6.50,161.99A144,144 0 0 0 293.50,161.99A12,12 0 0 1 293.50,138.01Z"/>
       <circle class="ring-b" cx="150" cy="150" r="133"/>
     </svg>
-    <img src="{{ url_for('static', filename='images/profile.jpg') }}" alt="Foto {{ profile.name }}" />
+    <img src="{{ url_for('static', filename='images/me.jpg') }}" alt="Foto {{ profile.name }}" />
   </div>
 </section>
 
@@ -30,14 +30,14 @@
     <div class="band-head">
       <div>
         <p class="label">projek</p>
-        <h2>Karya yang ingin kubagikan</h2>
+        <h2>Hal yang kubuat</h2>
       </div>
-      <a class="btn" href="{{ url_for('projek') }}">Semua karya</a>
+      <a class="btn" href="{{ url_for('projek') }}">Semua projek</a>
     </div>
     <div class="works">
       {% for p in projects %}
       <a class="work reveal" href="{{ url_for('detail_projek', id=p.id) }}">
-        <div class="win-bar"><i></i><i></i><i></i><span>{{ p.judul }}</span></div>
+        <div class="win-bar"><i></i><i></i><i></i><span>{{ p.judul|lower|replace(' ', '-') }}.py</span></div>
         <div class="work-art">
           {% if p.image %}<img src="{{ url_for('static', filename='images/' ~ p.image) }}" alt="{{ p.judul }}" />
           {% else %}<div class="mock"><i></i><i></i><i></i><i></i></div>{% endif %}

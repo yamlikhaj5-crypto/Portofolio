@@ -38,7 +38,7 @@ p { margin: 0 0 1em; max-width: 66ch; }
 
 /* label bergaya komentar kode */
 .label { margin: 0 0 14px; font: 400 .9rem/1 var(--mono); color: var(--muted); }
-.label::before { content: "// "; color: var(--accent-hi); }
+.label::before { content: ""; color: var(--accent-hi); }
 .sec-head { margin-bottom: 36px; }
 .sec-head .statement { margin-top: 14px; }
 

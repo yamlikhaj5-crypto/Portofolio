@@ -1,3 +1,4 @@
+from email.mime import image
 import os
 import re
 from functools import wraps
@@ -16,19 +17,20 @@ app.secret_key = os.environ.get("SECRET_KEY", "kunci-rahasia-portofolio")
 # GANTI sebelum dipublikasikan, misalnya lewat environment:
 #   ADMIN_USERNAME=li   ADMIN_PASSWORD=passwordkuat
 # =====================================================
-ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "admin")
-ADMIN_PASSWORD_HASH = generate_password_hash(os.environ.get("ADMIN_PASSWORD", "admin123"))
+ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "Li")
+ADMIN_PASSWORD_HASH = generate_password_hash(os.environ.get("ADMIN_PASSWORD", "l_1"))
 
 # =====================================================
 # ISI PORTOFOLIO -- GANTI SEMUA DENGAN DATAMU SENDIRI
 # =====================================================
 PROFILE = {
     "name": "Li",
-    "tagline": "Mahasiswa Informatika · UNUYO",
-    "hero": {"l1": "Membangun", "l2": "web yang", "accent": "berarti."},
-    "intro": "suka mencoba hal baru dan mengubah ide sederhana menjadi karya yang bisa dinikmati banyak orang.",
-    "bio": "Aku mahasiswa Informatika yang senang mencoba hal baru, berkarya, dan terus belajar. Buatku, setiap pengalaman selalu punya cerita dan pelajaran menarik.",
-    "quote": "Terus melangkah, terus bertumbuh.",
+    "tagline": "Li",
+    "hero": {"l1": "Langkah kecil,", "l2": "cerita", "accent": "besar."},
+    "intro": "mahasiswa yang senang mencoba hal baru, mengabadikan cerita, dan terus berkembang lewat setiap pengalaman.",
+    "bio": "Aku mahasiswa Informatika yang suka ngulik hal baru. "
+           "Lagi fokus belajar design, editing video, dan membuat web sederhana menggunakan Flask. ",
+    "quote": "Pelan-pelan asal jalan terus.",
     "email": "yamlikhaj5@gmail.com",
     "location": "Yogyakarta",
     "asal" : "Salatiga, Jawa Tengah",
@@ -37,39 +39,40 @@ PROFILE = {
 EDUCATION = [
     {"period": "2025 - Sekarang", "school": "Universitas Nahdlatul Ulama Yogyakarta", "detail": "S1 Informatika",
      "desc": "Belajar pemrograman web, basis data, dan jaringan komputer."},
-    {"period": "2021 - 2024", "school": "Nama SMA/SMK", "detail": "Jurusan IPA",
-     "desc": "Mengembangkan rasa ingin tahu dan belajar memahami banyak hal."},
+    {"period": "2021 - 2025", "school": "MA Banat Tajull Ulum", "detail": "Jurusan IPA",
+     "desc": "Belajar tentang banyak hal, mulai tertarik dengan dunia informatika dan pemrograman."},
 ]
 
 # Data pengalaman disimpan di memori (hilang kalau server restart, wajar untuk P07).
 EXPERIENCE = [
-    {"id": 1, "period": "2025", "role": "Anggota Organisasi", "place": "Nama Organisasi",
-     "desc": "Belajar bekerja sama, berbagi ide, dan ikut menyukseskan kegiatan bersama."},
-    {"id": 2, "period": "2024", "role": "Panitia Kegiatan", "place": "Nama Acara",
-     "desc": "Ikut menyiapkan acara dan memastikan setiap kegiatan berjalan lancar."},
+    {"id": 1, "period": "2025", "role": "Panitia Pameran", "place": "Ruang Riung",
+     "desc": "Bertugas mengarahkan pengunjung dan menjelaskan proyek yang dipamerkan."},
+    {"id": 2, "period": "2025", "role": "Peserta Kepanitiaan", "place": "PSM UNUYO",
+     "desc": "Sebagai divisi konten kreator yang bertugs dalam pemgambilan video dan foto kegiatan kampus, serta editing video untuk keperluan dokumentasi."},
 ]
 
 SKILLS = [
-    {"name": "Gambar", "level": 85},
-    {"name": "Motor", "level": 75},
-    {"name": "Mobil", "level": 70},
+    {"name": "Design", "level": 85},
+    {"name": "HTML/CSS", "level": 75},
+    {"name": "Data Science", "level": 70},
+    {"name": "Python", "level": 80},
     {"name": "Game", "level": 90},
 ]
 
 # "image": isi nama file di static/images/ (mis. "projek1.jpg") untuk mengganti gambar contoh.
 PROJECTS = [
-    {"id": 1, "judul": "Cerita Perjalananku", "kategori": "Karya Pilihan", "tahun": 2026, "tone": 1,
-     "deskripsi": "Ruang kecil untuk berbagi cerita, perjalanan, dan karya yang paling berkesan.",
-     "tags": ["Kreatif", "Personal"], "image": None},
-    {"id": 2, "judul": "Hari yang Berkesan", "kategori": "Cerita", "tahun": 2026, "tone": 2,
-     "deskripsi": "Catatan tentang momen sederhana yang selalu punya arti tersendiri.",
-     "tags": ["Cerita", "Kenangan"], "image": None},
-    {"id": 3, "judul": "Langkah Kecil", "kategori": "Perjalanan", "tahun": 2025, "tone": 3,
-     "deskripsi": "Setiap langkah kecil jadi bagian penting dari proses bertumbuh.",
-     "tags": ["Perjalanan", "Belajar"], "image": None},
-    {"id": 4, "judul": "Tentang Keluarga", "kategori": "Kisah", "tahun": 2025, "tone": 4,
-     "deskripsi": "Orang-orang terdekat yang selalu menjadi sumber semangat dan inspirasi.",
-     "tags": ["Keluarga", "Inspirasi"], "image": None},
+    {"id": 1, "judul": "Web Portofolio", "kategori": "Web Design", "tahun": 2026, "tone": 1,
+     "deskripsi": "Portofolio pribadi multi-halaman, dibuat dengan Flask dan CSS murni.",
+     "tags": ["Flask", "HTML/CSS"], "image": "porto.png"},
+    {"id": 2, "judul": "Web El_Kaff", "kategori": "Web Design", "tahun": 2026, "tone": 2,
+     "deskripsi": "Web app pertamaku: route sederhana yang jalan di browser.",
+     "tags": ["Python", "Flask"], "image": "elkaff.png"},
+    {"id": 3, "judul": "Video Edukasi", "kategori": "Video", "tahun": 2026, "tone": 3,
+     "deskripsi": "Video edukasi tentang dampak paparan radiasi gadget terhadap kesehatan dan pentingnya menggunakan gadget dengan bijak.",
+     "tags": ["Capcut"], "image": "mulmet.png"},
+    {"id": 4, "judul": "Design Karakter", "kategori": "Design", "tahun": 2026, "tone": 4,
+    "deskripsi": "Pembuatan icon karakter untuk proyek UI/UX, menggunakan ibisPaint X.",
+    "tags": ["ibisPaint X"], "image": "slime.png"},
 ]
 
 SOCIALS = [
@@ -203,7 +206,7 @@ def api_tambah():
         return jsonify({"status": "error", "pesan": "Body JSON wajib dikirim"}), 400
     role = str(data.get("role", "")).strip()
     if not role:
-        return jsonify({"status": "error", "pesan": "Posisi atau peran wajib diisi"}), 400
+        return jsonify({"status": "error", "pesan": "Posisi / peran wajib diisi"}), 400
     baru = {
         "id": max((x["id"] for x in EXPERIENCE), default=0) + 1,
         "period": str(data.get("period", "")).strip(),
@@ -225,7 +228,7 @@ def api_ubah(item_id):
     if not data:
         return jsonify({"status": "error", "pesan": "Body JSON wajib dikirim"}), 400
     if "role" in data and not str(data["role"]).strip():
-        return jsonify({"status": "error", "pesan": "Posisi atau peran tidak boleh kosong"}), 400
+        return jsonify({"status": "error", "pesan": "Posisi / peran tidak boleh kosong"}), 400
     for kolom in ("period", "role", "place", "desc"):
         if kolom in data:
             item[kolom] = str(data[kolom]).strip()

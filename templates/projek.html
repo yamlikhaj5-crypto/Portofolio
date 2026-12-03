@@ -1,14 +1,14 @@
 {% extends 'base.html' %}
-{% block title %}{% if detail %}{{ projek.judul if projek else 'Karya tidak ditemukan' }}{% else %}Projek{% endif %}{% endblock %}
+{% block title %}{% if detail %}{{ projek.judul if projek else 'Projek tidak ditemukan' }}{% else %}Projek{% endif %}{% endblock %}
 {% block content %}
 <section class="wrap page">
   {% if detail %}
-  <!-- Detail karya -->
-  <a href="{{ url_for('projek') }}" class="back">← Kembali ke semua karya</a>
+  <!-- DETAIL SATU PROJEK (/projek/<id>) -->
+  <a href="{{ url_for('projek') }}" class="back">← Kembali ke semua projek</a>
     {% if projek %}
     <div class="detail">
       <div class="win">
-        <div class="win-bar"><i></i><i></i><i></i><span>{{ projek.judul }}</span></div>
+        <div class="win-bar"><i></i><i></i><i></i><span>{{ projek.judul|lower|replace(' ', '-') }}.py</span></div>
         <div class="detail-art">
           {% if projek.image %}<img src="{{ url_for('static', filename='images/' ~ projek.image) }}" alt="{{ projek.judul }}" />
           {% else %}<div class="mock"><i></i><i></i><i></i><i></i></div>{% endif %}
@@ -23,16 +23,16 @@
     </div>
     {% else %}
     <div class="empty">
-      <h2>Karya tidak ditemukan</h2>
-      <p>Karya yang kamu cari belum tersedia. Coba pilih karya lain.</p>
+      <h2>Projek tidak ditemukan</h2>
+      <p>Projek dengan ID #{{ id }} tidak ada. Pilih projek lain dari daftar.</p>
     </div>
     {% endif %}
 
   {% else %}
-  <!-- Daftar karya -->
+  <!-- DAFTAR PROJEK (/projek) -->
   <div class="sec-head">
-    <p class="label">karya</p>
-    <h1>Karya yang ingin kubagikan</h1>
+    <p class="label">projek</p>
+    <h1>Hal yang kubuat</h1>
   </div>
   <div class="filters">
     <button type="button" class="chip-btn active" data-filter="all">Semua</button>
@@ -43,7 +43,7 @@
   <div class="works">
     {% for p in projects %}
     <a class="work reveal" data-kat="{{ p.kategori }}" href="{{ url_for('detail_projek', id=p.id) }}">
-      <div class="win-bar"><i></i><i></i><i></i><span>{{ p.judul }}</span></div>
+      <div class="win-bar"><i></i><i></i><i></i><span>{{ p.judul|lower|replace(' ', '-') }}.py</span></div>
       <div class="work-art">
         {% if p.image %}<img src="{{ url_for('static', filename='images/' ~ p.image) }}" alt="{{ p.judul }}" />
         {% else %}<div class="mock"><i></i><i></i><i></i><i></i></div>{% endif %}

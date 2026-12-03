@@ -13,13 +13,13 @@
         <path class="ring-a" d="M293.50,138.01A144,144 0 0 0 6.50,138.01A12,12 0 0 1 6.50,161.99A144,144 0 0 0 293.50,161.99A12,12 0 0 1 293.50,138.01Z"/>
         <circle class="ring-b" cx="150" cy="150" r="133"/>
       </svg>
-      <img src="{{ url_for('static', filename='images/profile.jpg') }}" alt="Foto {{ profile.name }}" />
+      <img src="{{ url_for('static', filename='images/me.jpg') }}" alt="Foto {{ profile.name }}" />
     </div>
     <div class="profil-text reveal">
       <p class="lead">{{ profile.bio }}</p>
       <dl class="facts">
         <div><dt>nama</dt><dd>{{ profile.name }}</dd></div>
-                <div><dt>domisili</dt><dd>{{ profile.location }}</dd></div>
+        <div><dt>domisili</dt><dd>{{ profile.location }}</dd></div>
         <div><dt>email</dt><dd>{{ profile.email }}</dd></div>
       </dl>
       <p class="quote">&ldquo;{{ profile.quote }}&rdquo;</p>
@@ -31,7 +31,7 @@
 <section class="band">
   <div class="wrap">
     <div class="band-head">
-      <div><p class="label">hal yang kusukai</p><h2>Hal-hal yang membuatku bersemangat</h2></div>
+      <div><p class="label">keahlian</p><h2>Yang lagi kupelajari</h2></div>
     </div>
     <ul class="skill-chips">
       {% for s in skills %}
@@ -66,7 +66,7 @@
 <section class="band" id="pengalaman">
   <div class="wrap">
     <div class="band-head">
-      <div><p class="label">pengalaman</p><h2>Pengalaman yang membentukku</h2></div>
+      <div><p class="label">pengalaman</p><h2>Hal yang pernah kujalani</h2></div>
     </div>
     <div class="rows">
       {% for x in experience %}
